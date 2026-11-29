@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@crafter-cms/sdk": "^1.1.0",
+    "@crafterhq/sdk": "^1.6.0",
     "@crafterpayments/node": "^0.1.0",
     "@crafterpayments/react": "^0.1.0",
     "next": "^16.4.6",
