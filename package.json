@@ -42,7 +42,7 @@
     "node": ">=18.18"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "build": "npm --prefix template run build",
     "lint": "npm --prefix template run lint",
     "typecheck": "npm --prefix template run typecheck"
