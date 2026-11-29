@@ -28,6 +28,8 @@
   "files": [
     "bin",
     "template",
+    "README.md",
+    "LICENSE",
     "!template/node_modules",
     "!template/.next",
     "!template/.env",
@@ -44,5 +46,9 @@
     "build": "npm --prefix template run build",
     "lint": "npm --prefix template run lint",
     "typecheck": "npm --prefix template run typecheck"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

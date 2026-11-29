@@ -3,7 +3,8 @@
 Create a Next.js storefront for your headless [Crafter](https://crafter.net.tr) store in one command:
 
 ```bash
-npx create-crafter-store my-store
+npx create-crafter-store@latest my-store
+# or: npm create crafter-store@latest my-store
 ```
 
 You get a small, readable Next.js (App Router, TypeScript) app with:
@@ -16,9 +17,7 @@ You get a small, readable Next.js (App Router, TypeScript) app with:
 - **Webhook route** with signature verification on the raw body
 - Plain CSS with light and dark mode, no UI kit to fight
 
-> Status: Preview (0.1.0). `@crafterpayments/node` and `@crafterpayments/react` are not on npm yet. Until they are
-> published, install them from the [crafterpayments](https://github.com/crafterhq/crafterpayments) repository as
-> described in [Installing the preview packages](#installing-the-preview-packages).
+> Status: Preview (0.1.0).
 
 ## Quick start
 
@@ -60,7 +59,7 @@ In the dashboard, also:
 ```
 Browser                         Your Next.js server                    Crafter
 ───────                         ───────────────────                    ───────
-product list / product page  ←  catalog via @crafter-cms/sdk        ←  public store catalog
+product list / product page  ←  catalog via @crafterhq/sdk          ←  public store catalog
 cart (localStorage)
 <CheckoutButton> click  ─────→  POST /api/checkout
                                 checkoutSessions.create()  ─────────→  session (prices from the catalog)
@@ -132,31 +131,11 @@ npm start            # listens on PORT (default 3000)
 Set the environment variables in your host or process manager, and put the app behind HTTPS (a reverse proxy such as
 Nginx or Caddy works well). Set `APP_URL` to the public URL if the proxy does not forward the original host.
 
-## Installing the preview packages
-
-Until `@crafterpayments/node`, `@crafterpayments/react` and `@crafterpayments/js` are published to npm, build them from
-the repository and install the tarballs:
-
-```bash
-git clone https://github.com/crafterhq/crafterpayments.git
-cd crafterpayments
-npm install && npm run build
-for p in js react node; do (cd packages/$p && npm pack --pack-destination ../../tarballs); done
-
-cd ../my-store
-npm install ../crafterpayments/tarballs/crafterpayments-js-0.1.0.tgz \
-  ../crafterpayments/tarballs/crafterpayments-react-0.1.0.tgz \
-  ../crafterpayments/tarballs/crafterpayments-node-0.1.0.tgz
-```
-
-This points the three dependencies at the local files. Once the packages are on npm, set them back to `^0.1.0` in
-`package.json` and run `npm install` again.
-
 ## Developing this repository
 
 ```bash
 npm test             # CLI tests
-cd template && npm install   # see "Installing the preview packages"
+cd template && npm install
 npm run build        # from the repository root: next build of the template
 npm run lint
 npm run typecheck
@@ -170,3 +149,10 @@ leaks, roll it in the dashboard right away.
 ## License
 
 [MIT](LICENSE) © Crafter Technologies LLC
+
+## Releasing
+
+The package is published to npm by GitHub Actions (`.github/workflows/publish.yml`) with
+[provenance](https://docs.npmjs.com/generating-provenance-statements). Bump `version` in `package.json`, merge to
+`main`, then create a GitHub Release with the tag `v<version>` (for example `v0.1.0`). Publish `@crafterhq/sdk` and the
+`@crafterpayments/*` packages the template depends on first.

@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
-import { Crafter, CrafterError, lexicalToHtml, type Category, type Product, type WebsiteInfo } from '@crafter-cms/sdk';
+import { Crafter, CrafterError, lexicalToHtml, type Category, type Product, type WebsiteInfo } from '@crafterhq/sdk';
 import { crafterEnvironment, optionalEnv, requireEnv } from './env';
 import { unitPrice } from './price';
 
